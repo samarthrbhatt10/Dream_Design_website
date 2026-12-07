@@ -112,6 +112,7 @@ export const CONTACT_INFO = {
 export const STUDIO_ASSETS = {
   logoHorizontal: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_3.44.47_AM_8dcb8748.jpeg',
   logoStacked: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_3.44.47_AM__1__7227d386.jpeg',
+  founderPortrait: '/assets/aistudio/portrait_samarth_9d3cf341.png',
 };
 
 export const CREDIBILITY_CATEGORIES = [

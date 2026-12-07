@@ -1,13 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { CONTACT_INFO, STUDIO_ASSETS } from '../data/studioData';
+import { BrandMark } from './BrandMark';
 import { MagneticButton } from './MagneticButton';
 
 interface HeroProps {
   onOpenAudit: (presetProject?: string) => void;
   onSelectCaseStudy: (id: string) => void;
 }
+
+const HERO_VIDEO_SRC =
+  '/assets/aistudio/gemini_generated_video_c81a8da7_gwr_video_mvp_71443035.mp4';
+const HERO_POSTER_SRC = '/assets/posters/hero_dream_design.jpg';
 
 const HEADLINE_LINES = [
   'PACKAGING & BRAND',
@@ -27,6 +32,7 @@ function formatISTTime(date: Date): string {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
   const prefersReducedMotion = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [istTime, setIstTime] = useState<string>(() => formatISTTime(new Date()));
 
   useEffect(() => {
@@ -36,82 +42,136 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
     return () => window.clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.playbackRate = 0.85;
+    if (prefersReducedMotion) {
+      video.pause();
+    } else {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Autoplay may be deferred by browser policy until interaction
+        });
+      }
+    }
+  }, [prefersReducedMotion]);
+
   return (
     <section
-      id="top"
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#120907] text-[#F6F3EC]"
+      id="hero-stage"
+      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#23120F] text-[#F6F3EC]"
     >
-      {/* Full-Bleed Atmospheric Studio Visual Backdrop */}
+      {/* Full-Bleed 16:9 Ambient Dream Design Hero Motion Video */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <img
-          src="/assets/aistudio/WhatsApp_Image_2026-12-07_at_3.36.48_AM__2__b3fcdd74.jpeg"
-          alt=""
-          referrerPolicy="no-referrer"
-          className="h-full w-full scale-[1.03] object-cover object-center opacity-55"
+        <video
+          ref={videoRef}
+          src={HERO_VIDEO_SRC}
+          poster={HERO_POSTER_SRC}
+          autoPlay={!prefersReducedMotion}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          onLoadedMetadata={(e) => {
+            e.currentTarget.playbackRate = 0.85;
+          }}
+          onPlay={(e) => {
+            e.currentTarget.playbackRate = 0.85;
+          }}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_30%]"
         />
-        {/* Deep Espresso & Bronze cinematic lighting veil */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(216,185,148,0.14)_0%,rgba(35,18,15,0.68)_52%,rgba(18,9,7,0.94)_100%)]" />
-        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#120907]/90 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-80 bg-gradient-to-t from-[#120907] via-[#23120F]/85 to-transparent" />
+
+        {/* Strengthened Bottom-Up Vignette for crisp WCAG AA headline contrast */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to top, #23120F 18%, rgba(35,18,15,0.82) 48%, rgba(35,18,15,0.35) 100%)',
+          }}
+        />
+
+        {/* 180px Top Feather Gradient eliminating any horizontal seam from Opening Ritual */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[180px]"
+          style={{
+            background: 'linear-gradient(to bottom, #23120F 0%, transparent 100%)',
+          }}
+        />
       </div>
 
-      {/* Top Spacer + Top-Right Floating Founder Widget */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] justify-end px-6 pt-22 lg:px-10 lg:pt-5">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="hidden w-[212px] flex-col gap-2 lg:flex"
-        >
+      {/* Top-Right Floating Founder Widget ("GET IN TOUCH" + "THIS IS US") */}
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-30 mx-auto mt-20 flex w-full max-w-[1440px] justify-end px-6 sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-22 sm:mt-0 lg:px-10 xl:top-6"
+      >
+        <div className="pointer-events-auto flex w-[172px] flex-col gap-2 md:w-[192px] lg:w-[216px]">
           {/* Quick-Action "GET IN TOUCH" Header Card */}
           <button
             type="button"
             onClick={() => onOpenAudit('Free 15-Minute Packaging & Brand Audit')}
-            className="group flex items-center justify-between border border-[#D8B994]/35 bg-[#F5F2EB] p-1.5 pr-3 text-[#1C110E] shadow-lg transition-colors hover:bg-[#D8B994]"
+            className="group flex items-center justify-between border border-[#D8B994]/35 bg-[#F5F2EB] p-1.5 pr-2.5 text-[#1C110E] shadow-lg transition-colors hover:bg-[#D8B994] lg:pr-3"
           >
             <img
               src={STUDIO_ASSETS.logoStacked}
               alt="Dream Design Studio"
               referrerPolicy="no-referrer"
-              className="h-9 w-9 shrink-0 object-cover"
+              className="h-8 w-8 shrink-0 object-cover lg:h-9 lg:w-9"
             />
-            <span className="font-spec text-[10px] font-medium tracking-[0.14em] text-[#1C110E]">
+            <span className="font-spec text-[9px] font-medium tracking-[0.14em] text-[#1C110E] lg:text-[10px]">
               GET IN TOUCH
             </span>
           </button>
 
-          {/* Compact "THIS IS US" Mini Studio Preview Card */}
+          {/* Clean Founder Portrait Card ("THIS IS US") */}
           <button
             type="button"
-            onClick={() => onOpenAudit('Founder Intro & 2-Min Brand Audit')}
-            className="group overflow-hidden border border-[#D8B994]/25 bg-[#120907]/85 p-2.5 text-left shadow-xl backdrop-blur-md transition-colors hover:border-[#D8B994]/65"
+            onClick={() => onOpenAudit('Founder Intro & 15-Min Brand Audit')}
+            className="group overflow-hidden border border-[#D8B994]/32 bg-[#120907]/90 p-2.5 text-left shadow-[0_18px_48px_rgba(0,0,0,0.62)] backdrop-blur-md transition-colors hover:border-[#D8B994]/80 lg:p-3"
           >
-            <div className="mb-2 flex items-center justify-between font-spec text-[9px] text-[#F6F3EC]/70">
+            <div className="mb-2 flex items-center justify-between font-spec text-[8.5px] text-[#F6F3EC]/75 lg:mb-2.5 lg:text-[9px]">
               <span>THIS IS US</span>
               <span className="text-[#D8B994]">[ · ]</span>
             </div>
-            <div className="relative aspect-[4/4.6] w-full overflow-hidden bg-[#23120F]">
+
+            {/* Candid Editorial Founder Portrait Slot */}
+            <div className="relative aspect-[4/4.4] w-full overflow-hidden border border-[#D8B994]/25 bg-[#120907]">
               <img
-                src="/assets/aistudio/WhatsApp_Image_2026-12-07_at_3.36.50_AM__2__82872e6b.jpeg"
-                alt="Dream Design tactile studio craft preview"
+                src={STUDIO_ASSETS.founderPortrait}
+                alt="Samarth Bhatt — Founder, Dream Design Studio"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="h-full w-full scale-[1.06] object-cover object-[50%_14%] sepia-[0.14] contrast-[1.06] transition-transform duration-700 ease-out group-hover:scale-[1.11]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#120907]/90 to-transparent px-2.5 py-2">
-                <p className="font-spec text-[8px] text-[#D8B994]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120907]/95 via-[#120907]/25 to-transparent"
+              />
+
+              <div className="absolute top-2 right-2">
+                <BrandMark className="h-4 w-4 text-[#D8B994]/90 lg:h-4.5 lg:w-4.5" />
+              </div>
+
+              <div className="absolute inset-x-2.5 bottom-2 border-t border-[#D8B994]/30 pt-1.5 lg:inset-x-3 lg:bottom-2.5 lg:pt-2">
+                <p className="font-spec text-[7.5px] leading-relaxed text-[#F6F3EC] lg:text-[8px]">
                   SAMARTH BHATT · FOUNDER
+                </p>
+                <p className="font-spec text-[7px] text-[#D8B994] lg:text-[7.5px]">
+                  AHMEDABAD · 6–10 PM IST
                 </p>
               </div>
             </div>
           </button>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
 
       {/* Bottom-Left & Bottom-Right Split Editorial Copy */}
-      <div className="relative z-20 mx-auto mt-auto w-full max-w-[1440px] px-6 pt-16 pb-10 lg:px-10 lg:pt-8 lg:pb-12">
+      <div className="relative z-20 mx-auto mt-auto w-full max-w-[1440px] px-6 pt-10 pb-10 sm:pt-36 lg:px-10 lg:pt-40 lg:pb-12">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Bottom-Left: Bracketed Eyebrow + Bold Tight-Leading Headline + CTA */}
-          <div className="lg:col-span-8">
+          <div className="sm:pr-[196px] md:pr-[220px] lg:col-span-8 lg:pr-0">
             <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -121,7 +181,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
               [ WE ARE DREAM DESIGN ]
             </motion.p>
 
-            <h1 className="mt-4 font-sans text-[clamp(2.35rem,5.2vw,4.7rem)] leading-[0.94] font-bold tracking-[-0.035em] text-[#F6F3EC] uppercase">
+            <h1 className="mt-4 font-sans text-[clamp(2.35rem,5.2vw,4.7rem)] leading-[0.94] font-bold tracking-[-0.035em] text-[#F6F3EC] uppercase drop-shadow-[0_2px_18px_rgba(18,9,7,0.65)]">
               {HEADLINE_LINES.map((line, index) => (
                 <span key={line} className="block overflow-hidden pb-0.5">
                   <motion.span
@@ -170,7 +230,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
             transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-4 lg:pb-1"
           >
-            <p className="max-w-[36ch] text-[15px] leading-[1.6] text-[#F6F3EC]/85 sm:text-[16px]">
+            <p className="max-w-[36ch] text-[15px] leading-[1.6] text-[#F6F3EC]/88 sm:text-[16px]">
               We partner with D2C, F&amp;B, and lifestyle founders in India and
               worldwide—turning everyday products into tactile packaging, shelf-winning
               identities, and high-converting Next.js &amp; Shopify stores under one

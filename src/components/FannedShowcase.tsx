@@ -56,9 +56,9 @@ export const FannedShowcase: React.FC<FannedShowcaseProps> = ({
             TACTILE FLAGSHIPS · INTERACTIVE 3D PREVIEW
           </p>
           <h2 className="mt-4 font-serif text-[clamp(2.6rem,5.2vw,4.5rem)] leading-[1.02] font-normal tracking-[-0.03em] text-[#F6F3EC]">
-            Designed before{' '}
+            Flagship{' '}
             <span className="block italic text-[#D8B994]/90 sm:inline">
-              it&apos;s seen.
+              Brand Worlds.
             </span>
           </h2>
         </div>

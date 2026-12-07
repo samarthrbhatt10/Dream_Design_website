@@ -59,13 +59,21 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ onOpenAudit }) =
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5"
             >
-              <div className="overflow-hidden border border-[#1C110E]/20 bg-[#23120F]">
+              <div className="relative overflow-hidden border border-[#1C110E]/20 bg-[#23120F]">
                 <img
-                  src={STUDIO_ASSETS.logoHorizontal}
-                  alt="Dream Design Official Studio Emblem — Designed Before It's Seen"
+                  src={STUDIO_ASSETS.founderPortrait}
+                  alt="Samarth Bhatt — Founder, Principal Designer & Full-Stack Engineer at Dream Design"
                   referrerPolicy="no-referrer"
-                  className="aspect-square w-full object-cover"
+                  className="aspect-[4/4.6] w-full scale-[1.06] object-cover object-[50%_14%] sepia-[0.14] contrast-[1.06]"
                 />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#120907]/85 via-[#120907]/30 to-transparent"
+                />
+                <div className="absolute inset-x-5 bottom-4 flex items-center justify-between border-t border-[#D8B994]/30 pt-2.5 font-spec text-[10px] text-[#F6F3EC]">
+                  <span>SAMARTH BHATT · FOUNDER</span>
+                  <span className="text-[#D8B994]">DREAM DESIGN</span>
+                </div>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-4 border-t border-[#1C110E]/15 pt-4">

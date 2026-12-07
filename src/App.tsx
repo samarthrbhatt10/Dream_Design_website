@@ -10,6 +10,7 @@ import { PaperGrain } from './components/PaperGrain';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
 import { Header } from './components/Header';
+import { OpeningRitual } from './components/OpeningRitual';
 import { Hero } from './components/Hero';
 import { CredibilityBar } from './components/CredibilityBar';
 import { FannedShowcase } from './components/FannedShowcase';
@@ -40,7 +41,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#23120F] text-[#F6F3EC]">
+      <div id="top" className="relative min-h-screen bg-[#23120F] text-[#F6F3EC]">
         <Preloader />
         <PaperGrain />
         <CustomCursor />
@@ -49,6 +50,9 @@ export default function App() {
         <Header onOpenAudit={handleOpenAudit} />
 
         <main>
+          {/* 0. Opening Ritual (Pinned 180vh Scroll-Connected Intro) */}
+          <OpeningRitual />
+
           {/* 2. Agency Reference Hero with Floating Founder Widget & Live IST Status Bar */}
           <Hero
             onOpenAudit={handleOpenAudit}

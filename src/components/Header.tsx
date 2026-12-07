@@ -16,6 +16,37 @@ const NAV_LINKS = [
 
 export const Header: React.FC<HeaderProps> = ({ onOpenAudit }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navVisible, setNavVisible] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return isMobile || reduced;
+  });
+
+  useEffect(() => {
+    const evaluateVisibility = () => {
+      const heroEl = document.getElementById('hero-stage');
+      const isMobile = window.matchMedia('(max-width: 767px)').matches;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (isMobile || reduced || !heroEl) {
+        setNavVisible(true);
+        return;
+      }
+
+      const heroRect = heroEl.getBoundingClientRect();
+      // Reveal smoothly once the Hero enters view
+      setNavVisible(heroRect.top <= window.innerHeight * 0.55);
+    };
+
+    evaluateVisibility();
+    window.addEventListener('scroll', evaluateVisibility, { passive: true });
+    window.addEventListener('resize', evaluateVisibility, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', evaluateVisibility);
+      window.removeEventListener('resize', evaluateVisibility);
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -34,14 +65,26 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit }) => {
 
   return (
     <>
-      {/* Centered Floating Frosted-Glass Pill Navbar */}
-      <header className="pointer-events-none fixed top-4 right-0 left-0 z-50 flex justify-center px-4 sm:top-5">
-        <div className="pointer-events-auto flex h-13 w-full max-w-[460px] items-center justify-between gap-4 border border-[#D8B994]/28 bg-[#120907]/82 px-4 text-[#F6F3EC] shadow-[0_14px_40px_rgba(10,4,3,0.55)] backdrop-blur-md">
+      {/* Centered Floating Frosted-Glass Pill Navbar (hidden during Opening Ritual, fades in on Hero) */}
+      <header
+        aria-hidden={!navVisible && !menuOpen}
+        className={`pointer-events-none fixed top-4 right-0 left-0 z-50 flex justify-center px-4 transition-all duration-500 ease-out sm:top-5 ${
+          navVisible || menuOpen
+            ? 'translate-y-0 opacity-100'
+            : '-translate-y-2 opacity-0'
+        }`}
+      >
+        <div
+          className={`flex h-13 w-full max-w-[460px] items-center justify-between gap-4 border border-[#D8B994]/28 bg-[#120907]/82 px-4 text-[#F6F3EC] shadow-[0_14px_40px_rgba(10,4,3,0.55)] backdrop-blur-md ${
+            navVisible || menuOpen ? 'pointer-events-auto' : 'pointer-events-none'
+          }`}
+        >
           {/* Left: Dream Design Monogram */}
           <a
-            href="#top"
+            href="#hero-stage"
             onClick={() => setMenuOpen(false)}
-            aria-label="Dream Design Home"
+            aria-label="Dream Design Hero"
+            tabIndex={navVisible || menuOpen ? 0 : -1}
             className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-85"
           >
             <BrandMark className="h-6 w-6 text-[#D8B994]" />
@@ -56,6 +99,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit }) => {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
+            tabIndex={navVisible || menuOpen ? 0 : -1}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[#F6F3EC] transition-colors hover:text-[#D8B994]"
