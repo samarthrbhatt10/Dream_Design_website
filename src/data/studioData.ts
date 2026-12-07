@@ -144,7 +144,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     hook: '“Crafted for the Pause. Slow Brew. Strong Soul.” — Transforming coffee from a rushed caffeine transaction into an intentional daily ritual.',
     summary:
       'Complete 0-to-1 brand creation uniting a custom macron serif wordmark, Ember Roast 250g whole-bean pouches, double-wall takeaway cups, framed alabaster café menus, and scan-to-order mobile UX.',
-    isKovaraSpecimen: true,
+    coverImage: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.39_AM__1__d41fb18b.jpeg',
+    isKovaraSpecimen: false,
     friction:
       'Specialty coffee brands often fall into sterile white-box minimalism or intimidating roast jargon—leaving the takeaway cup, retail bean bag, café menu, and mobile ordering flow completely disconnected.',
     craft:
@@ -195,7 +196,78 @@ export const CASE_STUDIES: CaseStudy[] = [
         after: 'Framed menu QR Scan & Order paired with tactile stamp loyalty',
       },
     ],
-    gallery: [],
+    gallery: [
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.39_AM__2__0004fb4c.jpeg',
+        caption: 'Brand Ecosystem — 250g Front & Back Origin Pouches, Framed Café Menu, QR Loyalty Card & Cup',
+        aspect: 'landscape',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.41_AM_aeef8fee.jpeg',
+        caption: '“Crafted for the Pause.” — Editorial Café Campaign Direction',
+        aspect: 'portrait',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.40_AM__1__514cff77.jpeg',
+        caption: '250g Ember Roast Whole Bean Matte-Green Valve Pouch & Natural Kraft Band',
+        aspect: 'portrait',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.41_AM__1__dc96f598.jpeg',
+        caption: 'Shelf-to-Screen Continuity — Double-Wall Cup, Custom Macron Wordmark & Mobile Ordering UI',
+        aspect: 'landscape',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.38_AM__2__3f79d1a0.jpeg',
+        caption: 'Origin Sketchbook — Hand-Drawn KŌVARA Macron Serif & Mosaic Trim Explorations',
+        aspect: 'portrait',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.39_AM_c879cae5.jpeg',
+        caption: 'Print Proofing & Structural Dieline Sheets on Studio Cutting Mat',
+        aspect: 'portrait',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.38_AM__1__3da40a8d.jpeg',
+        caption: '0-to-1 Craft Progression — Sketchbook & Print Proofs to Final Pouches & Takeaway Cups',
+        aspect: 'landscape',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.40_AM_a74b7ead.jpeg',
+        caption: 'Hand-Held Double-Wall Takeaway Cup with Pinwheel Mosaic Trim',
+        aspect: 'portrait',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.41_AM__2__eaa4401d.jpeg',
+        caption: 'Custom KŌVARA Macron Wordmark & Debossed Geometric Pattern Sheet',
+        aspect: 'portrait',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.38_AM_78075984.jpeg',
+        caption: 'Production Artboards — Multi-SKU Cup Sizes, Typography & Packaging Grid',
+        aspect: 'landscape',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.40_AM__2__5fb77378.jpeg',
+        caption: 'Studio Product Frame — Matte Forest Double-Wall Cup & Roasted Beans',
+        aspect: 'portrait',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.37_AM__1__63b24a1d.jpeg',
+        caption: 'Vector Craft — Custom Macron Letterforms & Cup Silhouette Engineering',
+        aspect: 'portrait',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.37_AM_6ae00cb2.jpeg',
+        caption: 'Studio Production Pipeline — Sketch-to-Vector, Artboards & E-Commerce Preview',
+        aspect: 'landscape',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_3.36.38_AM_34379f92.jpeg',
+        caption: 'Complete Brand World Sheet — Controlled Palette, Signage, Café Menu, Pouches & Cups',
+        aspect: 'portrait',
+      },
+    ],
   },
   {
     id: 'gina-jazira',

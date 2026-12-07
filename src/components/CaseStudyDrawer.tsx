@@ -1,6 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, MoveHorizontal, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  MoveHorizontal,
+  X,
+} from 'lucide-react';
 import { BeforeAfterMedia, CaseStudy } from '../data/studioData';
 import { KovaraSpecimen } from './KovaraSpecimen';
 
@@ -129,12 +136,36 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
   onClose,
   onBuildSimilar,
 }) => {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    setLightboxIndex(null);
+  }, [study?.id]);
+
   useEffect(() => {
     if (!study) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (lightboxIndex !== null) {
+        if (e.key === 'Escape') {
+          e.stopPropagation();
+          setLightboxIndex(null);
+        } else if (e.key === 'ArrowRight') {
+          setLightboxIndex((prev) =>
+            prev === null ? null : (prev + 1) % study.gallery.length
+          );
+        } else if (e.key === 'ArrowLeft') {
+          setLightboxIndex((prev) =>
+            prev === null
+              ? null
+              : (prev - 1 + study.gallery.length) % study.gallery.length
+          );
+        }
+        return;
+      }
+
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
@@ -143,7 +174,10 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [study, onClose]);
+  }, [study, onClose, lightboxIndex]);
+
+  const activeLightboxItem =
+    study && lightboxIndex !== null ? study.gallery[lightboxIndex] : null;
 
   return (
     <AnimatePresence>
@@ -403,27 +437,49 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                 </div>
               )}
 
-              {/* Full Editorial Gallery */}
+              {/* Responsive 2-Column Brand World Gallery (Click-to-Expand Lightbox) */}
               {study.gallery.length > 0 && (
                 <div className="mt-8">
-                  <p className="font-spec text-[11px] text-[#D8B994]">
-                    PROJECT ARTIFACTS &amp; CAMPAIGN FRAMES ({study.gallery.length})
-                  </p>
-                  <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="font-spec text-[11px] text-[#D8B994]">
+                      {study.id === 'kovara'
+                        ? `BRAND WORLD GALLERY (${study.gallery.length})`
+                        : `PROJECT ARTIFACTS & CAMPAIGN FRAMES (${study.gallery.length})`}
+                    </p>
+                    <p className="font-spec text-[10px] text-[#F6F3EC]/50">
+                      CLICK ANY IMAGE TO EXPAND
+                    </p>
+                  </div>
+                  <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {study.gallery.map((img, idx) => (
                       <figure
                         key={img.src}
-                        className={`overflow-hidden border border-[#D8B994]/20 bg-[#120907] ${
-                          img.aspect === 'landscape' || idx === 0 ? 'sm:col-span-2' : ''
+                        className={`group overflow-hidden border border-[#D8B994]/22 bg-[#120907] transition-colors hover:border-[#D8B994]/70 ${
+                          img.aspect === 'landscape' ? 'sm:col-span-2' : ''
                         }`}
                       >
-                        <img
-                          src={img.src}
-                          alt={img.caption}
-                          referrerPolicy="no-referrer"
-                          className="h-auto w-full object-cover"
-                        />
-                        <figcaption className="border-t border-[#D8B994]/15 px-4 py-3 font-spec text-[10px] text-[#F6F3EC]/65">
+                        <button
+                          type="button"
+                          onClick={() => setLightboxIndex(idx)}
+                          aria-label={`Expand image: ${img.caption}`}
+                          className="relative block w-full cursor-pointer overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-[#D8B994]"
+                        >
+                          <img
+                            src={img.src}
+                            alt={img.caption}
+                            referrerPolicy="no-referrer"
+                            loading="lazy"
+                            className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+                              img.aspect === 'landscape'
+                                ? 'max-h-[420px]'
+                                : 'aspect-[4/4.6]'
+                            }`}
+                          />
+                          <div className="pointer-events-none absolute top-3 right-3 flex h-8 w-8 items-center justify-center border border-[#D8B994]/45 bg-[#120907]/75 text-[#D8B994] opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+                            <Maximize2 className="h-3.5 w-3.5" />
+                          </div>
+                        </button>
+                        <figcaption className="border-t border-[#D8B994]/15 px-4 py-3 font-spec text-[10px] leading-relaxed text-[#F6F3EC]/68">
                           {img.caption}
                         </figcaption>
                       </figure>
@@ -445,13 +501,99 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                   onClose();
                   onBuildSimilar(projectTitle);
                 }}
-                className="inline-flex w-full items-center justify-center gap-2.5 bg-[#D8B994] px-6 py-3.5 text-[12px] font-semibold tracking-[0.1em] text-[#120907] uppercase transition-colors hover:bg-[#F6F3EC] sm:w-auto"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 bg-[#D8B994] px-6 py-3.5 text-[12px] font-semibold tracking-[0.1em] text-[#120907] uppercase transition-colors hover:bg-[#F6F3EC] sm:w-auto"
               >
                 <span>Build Something Like This</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </motion.aside>
+
+          {/* Click-to-Expand Fullscreen Gallery Lightbox */}
+          <AnimatePresence>
+            {activeLightboxItem && lightboxIndex !== null && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22 }}
+                className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#120907]/95 p-4 backdrop-blur-md sm:p-8"
+                role="dialog"
+                aria-modal="true"
+                aria-label={`Expanded gallery view: ${activeLightboxItem.caption}`}
+                onClick={() => setLightboxIndex(null)}
+              >
+                <div
+                  className="relative flex max-h-full w-full max-w-5xl flex-col items-center"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {/* Top Bar */}
+                  <div className="mb-3 flex w-full items-center justify-between gap-4">
+                    <span className="font-spec text-[10px] text-[#D8B994]">
+                      {study.title} · {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
+                      {String(study.gallery.length).padStart(2, '0')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(null)}
+                      aria-label="Close expanded image"
+                      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[#D8B994]/35 bg-[#120907] text-[#F6F3EC] transition-colors hover:border-[#D8B994] hover:text-[#D8B994]"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  {/* Expanded Image Stage */}
+                  <div className="relative flex w-full items-center justify-center">
+                    {study.gallery.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxIndex(
+                            (lightboxIndex - 1 + study.gallery.length) %
+                              study.gallery.length
+                          )
+                        }
+                        aria-label="Previous gallery image"
+                        className="absolute left-2 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[#D8B994]/35 bg-[#120907]/85 text-[#F6F3EC] backdrop-blur-sm transition-colors hover:border-[#D8B994] hover:text-[#D8B994] sm:left-4"
+                      >
+                        <ChevronLeft className="h-5 w-5" />
+                      </button>
+                    )}
+
+                    <motion.img
+                      key={activeLightboxItem.src}
+                      initial={{ opacity: 0, scale: 0.97 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                      src={activeLightboxItem.src}
+                      alt={activeLightboxItem.caption}
+                      referrerPolicy="no-referrer"
+                      className="max-h-[76vh] w-auto max-w-full border border-[#D8B994]/25 bg-[#120907] object-contain shadow-2xl"
+                    />
+
+                    {study.gallery.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxIndex((lightboxIndex + 1) % study.gallery.length)
+                        }
+                        aria-label="Next gallery image"
+                        className="absolute right-2 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[#D8B994]/35 bg-[#120907]/85 text-[#F6F3EC] backdrop-blur-sm transition-colors hover:border-[#D8B994] hover:text-[#D8B994] sm:right-4"
+                      >
+                        <ChevronRight className="h-5 w-5" />
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Caption */}
+                  <p className="font-spec mt-4 max-w-3xl text-center text-[10px] leading-relaxed text-[#F6F3EC]/78">
+                    {activeLightboxItem.caption}
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       )}
     </AnimatePresence>

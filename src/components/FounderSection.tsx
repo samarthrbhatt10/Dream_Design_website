@@ -48,7 +48,7 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ onOpenAudit }) =
   return (
     <section id="about" className="relative">
       {/* Part A: Founder Proof & FAQ Accordion on Warm Alabaster Canvas */}
-      <div className="bg-[#F5F2EB] py-24 text-[#1C110E] lg:py-32">
+      <div id="founder" className="scroll-mt-16 bg-[#F5F2EB] py-24 text-[#1C110E] lg:py-32">
         <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
           <div className="grid grid-cols-1 items-center gap-12 border-b border-[#1C110E]/16 pb-16 lg:grid-cols-12 lg:gap-14 lg:pb-20">
             {/* Official Studio Emblem & Operational Specs */}

@@ -68,6 +68,27 @@
   animation-play-state: paused;
 }
 
+.dd-reel-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: dd-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.dd-reel-marquee-container:hover .dd-reel-marquee-track,
+.dd-reel-marquee-container:focus-within .dd-reel-marquee-track {
+  animation-play-state: paused;
+}
+
+.dd-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dd-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Custom hairline scrollbars for case study drawer */
 .dd-drawer-scroll::-webkit-scrollbar {
   width: 6px;
@@ -86,7 +107,8 @@
   html {
     scroll-behavior: auto;
   }
-  .dd-marquee-track {
+  .dd-marquee-track,
+  .dd-reel-marquee-track {
     animation: none;
   }
 }

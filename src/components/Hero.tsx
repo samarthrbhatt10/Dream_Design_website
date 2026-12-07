@@ -101,64 +101,72 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
         />
       </div>
 
-      {/* Top-Right Floating Founder Widget ("GET IN TOUCH" + "THIS IS US") */}
+      {/* Top-Right Floating Founder Widget — Aligned to Navbar Top Baseline (lg:top-5) for Z-Pattern Eye Flow */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-30 mx-auto mt-20 flex w-full max-w-[1440px] justify-end px-6 sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-22 sm:mt-0 lg:px-10 xl:top-6"
+        className="relative z-30 mx-auto mt-20 flex w-full max-w-[1440px] justify-end px-6 sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-20 sm:mt-0 lg:top-5 lg:px-10"
       >
-        <div className="pointer-events-auto flex w-[172px] flex-col gap-2 md:w-[192px] lg:w-[216px]">
-          {/* Quick-Action "GET IN TOUCH" Header Card */}
+        <div className="pointer-events-auto flex w-[166px] flex-col gap-2 md:w-[180px] lg:w-[196px] xl:w-[212px]">
+          {/* Quick-Action "GET IN TOUCH" Header Bar (Opens 15-Min Audit Modal) */}
           <button
             type="button"
             onClick={() => onOpenAudit('Free 15-Minute Packaging & Brand Audit')}
-            className="group flex items-center justify-between border border-[#D8B994]/35 bg-[#F5F2EB] p-1.5 pr-2.5 text-[#1C110E] shadow-lg transition-colors hover:bg-[#D8B994] lg:pr-3"
+            className="group flex h-11 cursor-pointer items-center justify-between border border-[#D8B994]/40 bg-[#F5F2EB] p-1.5 pr-3 text-[#1C110E] shadow-[0_12px_32px_rgba(10,4,3,0.45)] transition-all duration-300 hover:border-[#F6F3EC] hover:bg-[#D8B994] lg:h-13 lg:pr-3.5"
           >
             <img
               src={STUDIO_ASSETS.logoStacked}
               alt="Dream Design Studio"
               referrerPolicy="no-referrer"
-              className="h-8 w-8 shrink-0 object-cover lg:h-9 lg:w-9"
+              className="h-8 w-8 shrink-0 object-cover lg:h-10 lg:w-10"
             />
             <span className="font-spec text-[9px] font-medium tracking-[0.14em] text-[#1C110E] lg:text-[10px]">
               GET IN TOUCH
             </span>
           </button>
 
-          {/* Clean Founder Portrait Card ("THIS IS US") */}
+          {/* Candid Founder Portrait Card ("THIS IS US") — Smooth-Scrolls to Founder Proof (#founder) */}
           <button
             type="button"
-            onClick={() => onOpenAudit('Founder Intro & 15-Min Brand Audit')}
-            className="group overflow-hidden border border-[#D8B994]/32 bg-[#120907]/90 p-2.5 text-left shadow-[0_18px_48px_rgba(0,0,0,0.62)] backdrop-blur-md transition-colors hover:border-[#D8B994]/80 lg:p-3"
+            onClick={() => {
+              const founderEl = document.getElementById('founder');
+              if (founderEl) {
+                founderEl.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+            aria-label="Scroll to Founder Proof — About Samarth Bhatt"
+            className="group cursor-pointer overflow-hidden border border-[#D8B994]/32 bg-[#120907]/90 p-2.5 text-left shadow-[0_18px_48px_rgba(0,0,0,0.62)] backdrop-blur-md transition-colors hover:border-[#D8B994]/80"
           >
-            <div className="mb-2 flex items-center justify-between font-spec text-[8.5px] text-[#F6F3EC]/75 lg:mb-2.5 lg:text-[9px]">
+            <div className="mb-2 flex items-center justify-between font-spec text-[8.5px] text-[#F6F3EC]/75 lg:text-[9px]">
               <span>THIS IS US</span>
-              <span className="text-[#D8B994]">[ · ]</span>
+              <span className="text-[#D8B994] transition-transform duration-300 group-hover:translate-y-0.5">
+                ↓
+              </span>
             </div>
 
             {/* Candid Editorial Founder Portrait Slot */}
-            <div className="relative aspect-[4/4.4] w-full overflow-hidden border border-[#D8B994]/25 bg-[#120907]">
+            <div className="relative aspect-[4/3.55] w-full overflow-hidden border border-[#D8B994]/25 bg-[#120907]">
               <img
                 src={STUDIO_ASSETS.founderPortrait}
                 alt="Samarth Bhatt — Founder, Dream Design Studio"
                 referrerPolicy="no-referrer"
-                className="h-full w-full scale-[1.06] object-cover object-[50%_14%] sepia-[0.14] contrast-[1.06] transition-transform duration-700 ease-out group-hover:scale-[1.11]"
+                className="h-full w-full scale-[1.08] object-cover object-[50%_15%] sepia-[0.14] contrast-[1.06] transition-transform duration-700 ease-out group-hover:scale-[1.13]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120907]/95 via-[#120907]/25 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120907]/95 via-[#120907]/22 to-transparent"
               />
 
               <div className="absolute top-2 right-2">
-                <BrandMark className="h-4 w-4 text-[#D8B994]/90 lg:h-4.5 lg:w-4.5" />
+                <BrandMark className="h-4 w-4 text-[#D8B994]/90" />
               </div>
 
-              <div className="absolute inset-x-2.5 bottom-2 border-t border-[#D8B994]/30 pt-1.5 lg:inset-x-3 lg:bottom-2.5 lg:pt-2">
-                <p className="font-spec text-[7.5px] leading-relaxed text-[#F6F3EC] lg:text-[8px]">
+              <div className="absolute inset-x-2.5 bottom-2 border-t border-[#D8B994]/30 pt-1.5">
+                <p className="font-spec text-[7.5px] leading-snug text-[#F6F3EC] lg:text-[8px]">
                   SAMARTH BHATT · FOUNDER
                 </p>
-                <p className="font-spec text-[7px] text-[#D8B994] lg:text-[7.5px]">
+                <p className="font-spec text-[6.8px] text-[#D8B994] lg:text-[7.2px]">
                   AHMEDABAD · 6–10 PM IST
                 </p>
               </div>
@@ -167,11 +175,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
         </div>
       </motion.div>
 
-      {/* Bottom-Left & Bottom-Right Split Editorial Copy */}
-      <div className="relative z-20 mx-auto mt-auto w-full max-w-[1440px] px-6 pt-10 pb-10 sm:pt-36 lg:px-10 lg:pt-40 lg:pb-12">
+      {/* Bottom-Left & Bottom-Right Split Editorial Copy (Guaranteed Vertical Clearance Below Top-Right Card) */}
+      <div className="relative z-20 mx-auto mt-auto w-full max-w-[1440px] px-6 pt-8 pb-8 sm:pt-32 lg:px-10 lg:pt-[285px] lg:pb-10">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Bottom-Left: Bracketed Eyebrow + Bold Tight-Leading Headline + CTA */}
-          <div className="sm:pr-[196px] md:pr-[220px] lg:col-span-8 lg:pr-0">
+          <div className="sm:pr-[188px] md:pr-[204px] lg:col-span-8 lg:pr-0">
             <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
