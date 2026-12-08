@@ -1,6 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Check, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Instagram,
+  Loader2,
+  Mail,
+  X,
+} from 'lucide-react';
 import { CONTACT_INFO } from '../data/studioData';
 import { BrandMark } from './BrandMark';
 
@@ -18,6 +27,36 @@ const SCOPE_OPTIONS = [
   'Full Brand-to-Web Launch',
 ];
 
+interface SubmitResult {
+  delivered: boolean;
+  mailtoUrl: string;
+  summaryText: string;
+}
+
+function buildMailtoUrl(params: {
+  name: string;
+  email: string;
+  brandUrl: string;
+  scopes: string[];
+  notes: string;
+}): { mailtoUrl: string; summaryText: string } {
+  const subject = `Dream Design Audit Request — ${params.name}`;
+  const lines = [
+    `Name: ${params.name}`,
+    `Work Email: ${params.email}`,
+    params.brandUrl ? `Website / Instagram: ${params.brandUrl}` : '',
+    `Scope: ${params.scopes.join(', ')}`,
+    params.notes ? `\nProject Context:\n${params.notes}` : '',
+  ].filter(Boolean);
+
+  const summaryText = lines.join('\n');
+  const mailtoUrl = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
+    subject
+  )}&body=${encodeURIComponent(summaryText)}`;
+
+  return { mailtoUrl, summaryText };
+}
+
 export const AuditModal: React.FC<AuditModalProps> = ({
   open,
   presetProject,
@@ -30,13 +69,19 @@ export const AuditModal: React.FC<AuditModalProps> = ({
     'Brand Identity & Packaging',
   ]);
   const [notes, setNotes] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitResult, setSubmitResult] = useState<SubmitResult | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!open) return;
-    setSubmitted(false);
+    setSubmitResult(null);
+    setSubmitting(false);
     setError('');
+    setCopied(false);
+    setHoneypot('');
     if (presetProject) {
       setNotes(`Interested in exploring: ${presetProject}.`);
     } else {
@@ -70,10 +115,23 @@ export const AuditModal: React.FC<AuditModalProps> = ({
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleCopySummary = async () => {
+    if (!submitResult) return;
+    try {
+      await navigator.clipboard.writeText(submitResult.summaryText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard may be restricted in some iframe contexts
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
+    const trimmedUrl = brandUrl.trim();
+    const trimmedNotes = notes.trim();
 
     if (!trimmedName) {
       setError('Please enter your name so Samarth knows who to address the audit to.');
@@ -85,7 +143,56 @@ export const AuditModal: React.FC<AuditModalProps> = ({
     }
 
     setError('');
-    setSubmitted(true);
+    setSubmitting(true);
+
+    const fallback = buildMailtoUrl({
+      name: trimmedName,
+      email: trimmedEmail,
+      brandUrl: trimmedUrl,
+      scopes: selectedScopes,
+      notes: trimmedNotes,
+    });
+
+    try {
+      const response = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          brandUrl: trimmedUrl,
+          scopes: selectedScopes,
+          notes: trimmedNotes,
+          companyWebsite: honeypot,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setError(
+          typeof data.error === 'string'
+            ? data.error
+            : 'Unable to send your inquiry right now. Please email us directly or DM on Instagram.'
+        );
+        setSubmitting(false);
+        return;
+      }
+
+      setSubmitResult({
+        delivered: Boolean(data.delivered),
+        mailtoUrl: fallback.mailtoUrl,
+        summaryText: fallback.summaryText,
+      });
+    } catch {
+      setSubmitResult({
+        delivered: false,
+        mailtoUrl: fallback.mailtoUrl,
+        summaryText: fallback.summaryText,
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -132,30 +239,80 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close inquiry modal"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[#D8B994]/25 text-[#F6F3EC] transition-colors hover:border-[#D8B994] hover:text-[#D8B994]"
+                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-[#D8B994]/25 text-[#F6F3EC] transition-colors hover:border-[#D8B994] hover:text-[#D8B994]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {submitted ? (
-              <div className="px-6 py-12 text-center sm:px-10">
+            {submitResult ? (
+              <div className="px-6 py-10 text-center sm:px-10 sm:py-12">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D8B994] bg-[#D8B994]/15 text-[#D8B994]">
-                  <Check className="h-5 w-5" />
+                  {submitResult.delivered ? (
+                    <Check className="h-5 w-5" />
+                  ) : (
+                    <Mail className="h-5 w-5" />
+                  )}
                 </div>
+
                 <p className="font-spec mt-6 text-[11px] text-[#D8B994]">
-                  AUDIT REQUEST RECEIVED
+                  {submitResult.delivered
+                    ? 'INQUIRY SENT TO STUDIO INBOX'
+                    : 'ONE-CLICK EMAIL HANDOFF READY'}
                 </p>
+
                 <h3 className="mt-2 font-serif text-3xl font-normal text-[#F6F3EC]">
                   Thank you, {name.trim().split(' ')[0]}.
                 </h3>
-                <p className="mx-auto mt-4 max-w-[48ch] text-[15px] leading-relaxed text-[#F6F3EC]/75">
-                  Samarth personally reviews every inquiry and will reply to{' '}
-                  <span className="text-[#D8B994]">{email}</span> within 24 hours to
-                  schedule your Free 15-Minute Packaging &amp; Brand Audit (with{' '}
-                  {CONTACT_INFO.overlapHours} global overlap).
-                </p>
-                <p className="mt-4 text-[13px] text-[#F6F3EC]/65">
+
+                {submitResult.delivered ? (
+                  <p className="mx-auto mt-4 max-w-[48ch] text-[15px] leading-relaxed text-[#F6F3EC]/78">
+                    Your inquiry has been delivered directly to{' '}
+                    <span className="text-[#D8B994]">{CONTACT_INFO.email}</span>.
+                    Samarth personally reviews every request and replies to{' '}
+                    <span className="text-[#D8B994]">{email}</span> in under 24 hours.
+                  </p>
+                ) : (
+                  <>
+                    <p className="mx-auto mt-4 max-w-[48ch] text-[14.5px] leading-relaxed text-[#F6F3EC]/78">
+                      Your brief is formatted and ready. Send it directly to{' '}
+                      <span className="text-[#D8B994]">{CONTACT_INFO.email}</span> with
+                      one click below—or message us on Instagram DM. Every inquiry is
+                      answered in under 24 hours.
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                      <a
+                        href={submitResult.mailtoUrl}
+                        className="inline-flex items-center gap-2 bg-[#D8B994] px-6 py-3.5 text-[12px] font-semibold tracking-[0.09em] text-[#120907] uppercase transition-colors hover:bg-[#F6F3EC]"
+                      >
+                        <Mail className="h-4 w-4" />
+                        <span>Send via Email App</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={handleCopySummary}
+                        className="font-spec inline-flex cursor-pointer items-center gap-2 border border-[#D8B994]/35 bg-[#120907] px-4 py-3.5 text-[10px] text-[#F6F3EC] transition-colors hover:border-[#D8B994] hover:text-[#D8B994]"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-[#D8B994]" />
+                            <span>COPIED BRIEF</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5 text-[#D8B994]" />
+                            <span>COPY BRIEF</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                <p className="mt-6 text-[13px] text-[#F6F3EC]/65">
                   Direct desk:{' '}
                   <a
                     href={CONTACT_INFO.emailHref}
@@ -165,43 +322,69 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                   </a>{' '}
                   ·{' '}
                   <a
-                    href={CONTACT_INFO.phoneHref}
-                    className="text-[#D8B994] underline underline-offset-4 hover:text-[#F6F3EC]"
+                    href={CONTACT_INFO.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#D8B994] underline underline-offset-4 hover:text-[#F6F3EC]"
                   >
-                    {CONTACT_INFO.phone}
+                    <Instagram className="h-3.5 w-3.5" />
+                    <span>{CONTACT_INFO.instagram}</span>
                   </a>
                 </p>
+
                 <div className="mt-7 border-t border-[#D8B994]/18 pt-6 font-spec text-[10px] text-[#F6F3EC]/55">
                   SELECTED FOCUS: {selectedScopes.join(' · ')}
                 </div>
+
                 <button
                   type="button"
                   onClick={onClose}
-                  className="mt-8 bg-[#D8B994] px-7 py-3.5 text-[12px] font-semibold tracking-[0.1em] text-[#120907] uppercase transition-colors hover:bg-[#F6F3EC]"
+                  className={`mt-7 cursor-pointer px-7 py-3.5 text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors ${
+                    submitResult.delivered
+                      ? 'bg-[#D8B994] text-[#120907] hover:bg-[#F6F3EC]'
+                      : 'border border-[#D8B994]/30 text-[#F6F3EC]/80 hover:border-[#D8B994] hover:text-[#D8B994]'
+                  }`}
                 >
                   Return to Studio
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6 px-6 py-7 sm:px-8 sm:py-8">
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-6 px-6 py-7 sm:px-8 sm:py-8"
+              >
                 <p className="text-[14px] leading-relaxed text-[#F6F3EC]/74">
-                  Share your product link or upcoming launch context—or reach us directly
-                  at{' '}
+                  Share your product link or upcoming launch context—or reach us
+                  directly via email at{' '}
                   <a
                     href={CONTACT_INFO.emailHref}
                     className="text-[#D8B994] underline underline-offset-4 hover:text-[#F6F3EC]"
                   >
                     {CONTACT_INFO.email}
                   </a>{' '}
-                  or{' '}
+                  or Instagram DM{' '}
                   <a
-                    href={CONTACT_INFO.phoneHref}
+                    href={CONTACT_INFO.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-[#D8B994] underline underline-offset-4 hover:text-[#F6F3EC]"
                   >
-                    {CONTACT_INFO.phone}
+                    {CONTACT_INFO.instagram}
                   </a>
-                  .
+                  . Answers in under 24 hours.
                 </p>
+
+                {/* Invisible spam honeypot field */}
+                <input
+                  type="text"
+                  name="companyWebsite"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
@@ -214,6 +397,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                     <input
                       id="audit-name"
                       type="text"
+                      maxLength={120}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Aarav Mehta"
@@ -231,6 +415,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                     <input
                       id="audit-email"
                       type="email"
+                      maxLength={200}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="founder@yourbrand.com"
@@ -249,6 +434,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                   <input
                     id="audit-url"
                     type="text"
+                    maxLength={300}
                     value={brandUrl}
                     onChange={(e) => setBrandUrl(e.target.value)}
                     placeholder="https://yourbrand.com or @yourbrand"
@@ -268,7 +454,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                           key={scope}
                           type="button"
                           onClick={() => toggleScope(scope)}
-                          className={`border px-3.5 py-2 text-[12px] transition-colors ${
+                          className={`cursor-pointer border px-3.5 py-2 text-[12px] transition-colors ${
                             active
                               ? 'border-[#D8B994] bg-[#D8B994] font-medium text-[#120907]'
                               : 'border-[#D8B994]/25 bg-[#120907] text-[#F6F3EC]/75 hover:border-[#D8B994]/60'
@@ -291,6 +477,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                   <textarea
                     id="audit-notes"
                     rows={3}
+                    maxLength={2000}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Tell us about your product, market (India / US / UK / UAE / EU), and target launch window..."
@@ -306,14 +493,24 @@ export const AuditModal: React.FC<AuditModalProps> = ({
 
                 <div className="flex flex-col items-start justify-between gap-4 border-t border-[#D8B994]/18 pt-5 sm:flex-row sm:items-center">
                   <span className="font-spec text-[10px] text-[#F6F3EC]/55">
-                    6 PM–10 PM IST OVERLAP · RESPONSE IN &lt; 24H
+                    EMAIL OR INSTAGRAM DM · REPLIES IN &lt; 24H
                   </span>
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 bg-[#D8B994] px-7 py-3.5 text-[12px] font-semibold tracking-[0.1em] text-[#120907] uppercase transition-colors hover:bg-[#F6F3EC] sm:w-auto"
+                    disabled={submitting}
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-[#D8B994] px-7 py-3.5 text-[12px] font-semibold tracking-[0.1em] text-[#120907] uppercase transition-colors hover:bg-[#F6F3EC] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
                   >
-                    <span>Book 15-Min Audit</span>
-                    <ArrowRight className="h-4 w-4" />
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>Sending Inquiry...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Book 15-Min Audit</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </>
+                    )}
                   </button>
                 </div>
               </form>

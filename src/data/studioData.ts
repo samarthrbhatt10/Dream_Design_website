@@ -101,12 +101,11 @@ export interface MotionReel {
 export const CONTACT_INFO = {
   email: 'dreamdesignofficial10@gmail.com',
   emailHref: 'mailto:dreamdesignofficial10@gmail.com',
-  phone: '+91 9484873818',
-  phoneHref: 'tel:+919484873818',
   instagram: '@dream_design_official_',
   instagramUrl: 'https://www.instagram.com/dream_design_official_/',
   location: 'Ahmedabad, India',
   overlapHours: '6 PM – 10 PM IST',
+  responsePromise: 'Replies in under 24 hours',
 };
 
 export const STUDIO_ASSETS = {

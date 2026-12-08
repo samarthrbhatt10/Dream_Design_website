@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Clock, Instagram, Mail, Phone, Plus } from 'lucide-react';
+import { ArrowUpRight, Clock, Instagram, Mail, Plus } from 'lucide-react';
 import { CONTACT_INFO, STUDIO_ASSETS } from '../data/studioData';
 import { MagneticButton } from './MagneticButton';
 
@@ -289,24 +289,6 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ onOpenAudit }) =
                   </a>
 
                   <a
-                    href={CONTACT_INFO.phoneHref}
-                    className="group flex items-center justify-between gap-3 border border-[#D8B994]/22 bg-[#120907] px-4 py-4 transition-colors hover:border-[#D8B994]"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Phone className="h-4 w-4 shrink-0 text-[#D8B994]" />
-                      <div>
-                        <span className="font-spec block text-[9px] text-[#F6F3EC]/50">
-                          PHONE / WHATSAPP
-                        </span>
-                        <span className="block font-mono text-[13px] text-[#F6F3EC] group-hover:text-[#D8B994]">
-                          {CONTACT_INFO.phone}
-                        </span>
-                      </div>
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#D8B994]/65 group-hover:text-[#D8B994]" />
-                  </a>
-
-                  <a
                     href={CONTACT_INFO.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -316,7 +298,7 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ onOpenAudit }) =
                       <Instagram className="h-4 w-4 shrink-0 text-[#D8B994]" />
                       <div>
                         <span className="font-spec block text-[9px] text-[#F6F3EC]/50">
-                          INSTAGRAM
+                          INSTAGRAM DM
                         </span>
                         <span className="block font-mono text-[13px] text-[#F6F3EC] group-hover:text-[#D8B994]">
                           {CONTACT_INFO.instagram}
@@ -325,6 +307,18 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ onOpenAudit }) =
                     </div>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-[#D8B994]/65 group-hover:text-[#D8B994]" />
                   </a>
+
+                  <div className="flex items-center gap-3 border border-[#D8B994]/15 bg-[#120907]/60 px-4 py-3.5">
+                    <Clock className="h-4 w-4 shrink-0 text-[#D8B994]" />
+                    <div>
+                      <span className="font-spec block text-[9px] text-[#D8B994]">
+                        DIRECT RESPONSE GUARANTEE
+                      </span>
+                      <span className="block text-[12.5px] text-[#F6F3EC]/75">
+                        Email or Instagram DM — replies in under 24 hours.
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

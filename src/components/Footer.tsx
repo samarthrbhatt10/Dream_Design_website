@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Instagram, Mail, Phone } from 'lucide-react';
+import { ArrowUpRight, Instagram, Mail } from 'lucide-react';
 import { CONTACT_INFO } from '../data/studioData';
 import { BrandMark } from './BrandMark';
 
@@ -86,14 +86,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAudit }) => {
               </a>
 
               <a
-                href={CONTACT_INFO.phoneHref}
-                className="flex items-center gap-2 text-[13px] text-[#F6F3EC]/85 transition-colors hover:text-[#D8B994]"
-              >
-                <Phone className="h-4 w-4 shrink-0 text-[#D8B994]" />
-                <span className="font-mono text-[12px]">{CONTACT_INFO.phone}</span>
-              </a>
-
-              <a
                 href={CONTACT_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -102,6 +94,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAudit }) => {
                 <Instagram className="h-4 w-4 shrink-0 text-[#D8B994]" />
                 <span className="font-mono text-[12px]">{CONTACT_INFO.instagram}</span>
               </a>
+
+              <p className="font-spec pt-1 text-[9.5px] text-[#D8B994]/80">
+                EMAIL OR INSTAGRAM DM · REPLIES IN UNDER 24 HOURS
+              </p>
             </div>
           </div>
         </div>
