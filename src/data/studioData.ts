@@ -99,8 +99,8 @@ export interface MotionReel {
 }
 
 export const CONTACT_INFO = {
-  email: 'dreamdesignofficial10@gmail.com',
-  emailHref: 'mailto:dreamdesignofficial10@gmail.com',
+  email: 'dreamdesignoffficial10@gmail.com',
+  emailHref: 'mailto:dreamdesignoffficial10@gmail.com',
   instagram: '@dream_design_official_',
   instagramUrl: 'https://www.instagram.com/dream_design_official_/',
   location: 'Ahmedabad, India',

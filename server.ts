@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
-const DEFAULT_RECIPIENT = 'dreamdesignofficial10@gmail.com';
+const DEFAULT_RECIPIENT = 'dreamdesignoffficial10@gmail.com';
 
 // Lightweight in-memory rate limiter (5 requests per 15 minutes per IP)
 const RATE_WINDOW_MS = 15 * 60 * 1000;
@@ -154,6 +154,35 @@ async function sendViaSmtp(
   return true;
 }
 
+const CONSUMER_EMAIL_DOMAINS = new Set([
+  'gmail.com',
+  'googlemail.com',
+  'yahoo.com',
+  'outlook.com',
+  'hotmail.com',
+  'live.com',
+  'icloud.com',
+  'proton.me',
+  'protonmail.com',
+]);
+
+const RESEND_FALLBACK_FROM = 'Dream Design <onboarding@resend.dev>';
+
+function resolveResendFromAddress(): string {
+  const configured = process.env.RESEND_FROM_EMAIL?.trim();
+  if (!configured) return RESEND_FALLBACK_FROM;
+
+  const angleMatch = configured.match(/<([^>]+)>/);
+  const address = (angleMatch ? angleMatch[1] : configured).trim().toLowerCase();
+  const domain = address.split('@')[1] || '';
+
+  if (!domain || CONSUMER_EMAIL_DOMAINS.has(domain)) {
+    return RESEND_FALLBACK_FROM;
+  }
+
+  return configured;
+}
+
 async function sendViaResend(
   recipient: string,
   inquiry: InquiryPayload
@@ -161,25 +190,39 @@ async function sendViaResend(
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) return false;
 
-  const fromEmail =
-    process.env.RESEND_FROM_EMAIL?.trim() || 'Dream Design <onboarding@resend.dev>';
+  const initialFrom = resolveResendFromAddress();
   const { subject, text, html } = buildEmailContent(inquiry);
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: fromEmail,
-      to: [recipient],
-      reply_to: sanitizeHeaderValue(inquiry.email),
-      subject,
-      text,
-      html,
-    }),
-  });
+  const dispatch = async (fromAddress: string, toAddress: string) =>
+    fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: fromAddress,
+        to: [toAddress],
+        reply_to: sanitizeHeaderValue(inquiry.email),
+        subject,
+        text,
+        html,
+      }),
+    });
+
+  let activeFrom = initialFrom;
+  let res = await dispatch(activeFrom, recipient);
+
+  // If a custom domain isn't verified yet in Resend, automatically fall back to onboarding@resend.dev
+  if (res.status === 403 && activeFrom !== RESEND_FALLBACK_FROM) {
+    activeFrom = RESEND_FALLBACK_FROM;
+    res = await dispatch(activeFrom, recipient);
+  }
+
+  // If CONTACT_TO_EMAIL differs from the verified Resend account email (dreamdesignoffficial10@gmail.com), retry to DEFAULT_RECIPIENT
+  if (res.status === 403 && recipient.toLowerCase() !== DEFAULT_RECIPIENT) {
+    res = await dispatch(activeFrom, DEFAULT_RECIPIENT);
+  }
 
   if (!res.ok) {
     const errText = await res.text().catch(() => '');
@@ -210,7 +253,7 @@ async function startServer() {
     if (!checkRateLimit(clientIp)) {
       res.status(429).json({
         error:
-          'Too many inquiry attempts. Please wait a few minutes or email dreamdesignofficial10@gmail.com directly.',
+          'Too many inquiry attempts. Please wait a few minutes or email dreamdesignoffficial10@gmail.com directly.',
       });
       return;
     }
