@@ -176,12 +176,15 @@ export const AuditModal: React.FC<AuditModalProps> = ({
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        setError(
-          typeof data.error === 'string'
-            ? data.error
-            : 'Unable to send your inquiry right now. Please email us directly or DM on Instagram.'
-        );
-        setSubmitting(false);
+        if (typeof data.error === 'string' && response.status < 500 && response.status !== 404) {
+          setError(data.error);
+          return;
+        }
+        setSubmitResult({
+          delivered: false,
+          mailtoUrl: fallback.mailtoUrl,
+          summaryText: fallback.summaryText,
+        });
         return;
       }
 
