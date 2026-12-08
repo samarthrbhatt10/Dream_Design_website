@@ -45,8 +45,7 @@ export interface CaseStudy {
   macroTextureBadge: string;
   hook: string;
   summary: string;
-  coverImage?: string;
-  isKovaraSpecimen?: boolean;
+  coverImage: string;
   friction: string;
   craft: string;
   impact: string;
@@ -144,7 +143,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary:
       'Complete 0-to-1 brand creation uniting a custom macron serif wordmark, Ember Roast 250g whole-bean pouches, double-wall takeaway cups, framed alabaster café menus, and scan-to-order mobile UX.',
     coverImage: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_2.38.39_AM__1__d41fb18b.jpeg',
-    isKovaraSpecimen: false,
     friction:
       'Specialty coffee brands often fall into sterile white-box minimalism or intimidating roast jargon—leaving the takeaway cup, retail bean bag, café menu, and mobile ordering flow completely disconnected.',
     craft:

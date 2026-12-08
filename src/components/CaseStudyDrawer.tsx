@@ -9,7 +9,6 @@ import {
   X,
 } from 'lucide-react';
 import { BeforeAfterMedia, CaseStudy } from '../data/studioData';
-import { KovaraSpecimen } from './KovaraSpecimen';
 
 interface CaseStudyDrawerProps {
   study: CaseStudy | null;
@@ -236,18 +235,12 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
             <div className="dd-drawer-scroll flex-1 overflow-y-auto px-6 py-8 sm:px-8 sm:py-10">
               {/* Lead Visual */}
               <div className="overflow-hidden border border-[#D8B994]/20 bg-[#120907]">
-                {study.isKovaraSpecimen ? (
-                  <div className="aspect-[16/10] w-full">
-                    <KovaraSpecimen compact />
-                  </div>
-                ) : (
-                  <img
-                    src={study.coverImage}
-                    alt={`${study.title} hero visual`}
-                    referrerPolicy="no-referrer"
-                    className="max-h-[480px] w-full object-cover"
-                  />
-                )}
+                <img
+                  src={study.coverImage}
+                  alt={`${study.title} hero visual`}
+                  referrerPolicy="no-referrer"
+                  className="max-h-[480px] w-full object-cover"
+                />
               </div>
 
               {/* Outcome Banner + Hook */}

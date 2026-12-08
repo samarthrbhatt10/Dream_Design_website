@@ -128,6 +128,8 @@ export const AuditModal: React.FC<AuditModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
     const trimmedUrl = brandUrl.trim();
@@ -153,9 +155,13 @@ export const AuditModal: React.FC<AuditModalProps> = ({
       notes: trimmedNotes,
     });
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15_000);
+
     try {
       const response = await fetch('/api/inquiry', {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: trimmedName,
@@ -191,6 +197,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
         summaryText: fallback.summaryText,
       });
     } finally {
+      window.clearTimeout(timeoutId);
       setSubmitting(false);
     }
   };

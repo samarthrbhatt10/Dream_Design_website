@@ -57,9 +57,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit }) => {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
     };
   }, [menuOpen]);
 
@@ -102,7 +104,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit }) => {
             tabIndex={navVisible || menuOpen ? 0 : -1}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[#F6F3EC] transition-colors hover:text-[#D8B994]"
+            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center text-[#F6F3EC] transition-colors hover:text-[#D8B994]"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -154,7 +156,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit }) => {
                   setMenuOpen(false);
                   onOpenAudit('Free 15-Minute Packaging & Brand Audit');
                 }}
-                className="mt-6 flex w-full items-center justify-between bg-[#D8B994] px-5 py-4 text-[12px] font-semibold tracking-[0.1em] text-[#120907] uppercase transition-colors hover:bg-[#F6F3EC]"
+                className="mt-6 flex w-full cursor-pointer items-center justify-between bg-[#D8B994] px-5 py-4 text-[12px] font-semibold tracking-[0.1em] text-[#120907] uppercase transition-colors hover:bg-[#F6F3EC]"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight className="h-4 w-4" />

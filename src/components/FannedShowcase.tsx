@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { CASE_STUDIES, CaseStudy } from '../data/studioData';
-import { KovaraSpecimen } from './KovaraSpecimen';
 
 interface FannedShowcaseProps {
   onSelectCaseStudy: (study: CaseStudy) => void;
@@ -124,16 +123,12 @@ export const FannedShowcase: React.FC<FannedShowcaseProps> = ({
               >
                 {/* Media Layer */}
                 <div className="relative h-full w-full">
-                  {study.isKovaraSpecimen ? (
-                    <KovaraSpecimen compact />
-                  ) : (
-                    <img
-                      src={study.coverImage}
-                      alt={`${study.title} — ${study.subtitle}`}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                  )}
+                  <img
+                    src={study.coverImage}
+                    alt={`${study.title} — ${study.subtitle}`}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
 
                   {/* Bottom Atmospheric Overlay with Title & 1-Line Business Outcome */}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#120907]/96 via-[#120907]/82 to-transparent px-6 pt-20 pb-6">

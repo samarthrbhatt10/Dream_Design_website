@@ -7,7 +7,6 @@ import { MagneticButton } from './MagneticButton';
 
 interface HeroProps {
   onOpenAudit: (presetProject?: string) => void;
-  onSelectCaseStudy: (id: string) => void;
 }
 
 const HERO_VIDEO_SRC =
@@ -267,12 +266,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
               INSTAGRAM +
             </a>
             <a
-              href="https://www.linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={CONTACT_INFO.emailHref}
               className="transition-colors hover:text-[#D8B994]"
             >
-              LINKEDIN +
+              EMAIL +
             </a>
           </div>
         </div>

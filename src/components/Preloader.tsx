@@ -35,7 +35,8 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
             y: '-100%',
             transition: { duration: 0.72, ease: [0.16, 1, 0.3, 1] },
           }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#120907] px-6 text-[#F6F3EC]"
+          className="pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#120907] px-6 text-[#F6F3EC]"
+          role="status"
           aria-label="Loading Dream Design studio"
         >
           <motion.div

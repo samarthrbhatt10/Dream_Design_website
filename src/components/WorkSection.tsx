@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { CASE_STUDIES, CaseStudy, ProjectCategory } from '../data/studioData';
-import { KovaraSpecimen } from './KovaraSpecimen';
 
 interface WorkSectionProps {
   onSelectCaseStudy: (study: CaseStudy) => void;
@@ -106,22 +105,16 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectCaseStudy }) =
                         : 'aspect-[4/4.5] sm:aspect-[4/4.1]'
                     }`}
                   >
-                    {study.isKovaraSpecimen ? (
-                      <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]">
-                        <KovaraSpecimen />
-                      </div>
-                    ) : (
-                      <motion.img
-                        initial={prefersReducedMotion ? false : { scale: 1.07 }}
-                        whileInView={prefersReducedMotion ? undefined : { scale: 1 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
-                        src={study.coverImage}
-                        alt={`${study.title} — ${study.subtitle}`}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                      />
-                    )}
+                    <motion.img
+                      initial={prefersReducedMotion ? false : { scale: 1.07 }}
+                      whileInView={prefersReducedMotion ? undefined : { scale: 1 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+                      src={study.coverImage}
+                      alt={`${study.title} — ${study.subtitle}`}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
 
                     {/* Subtle Macro Material & Foil Texture Callout on Bottom Edge */}
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#120907]/90 via-[#120907]/45 to-transparent px-4 pt-10 pb-3.5">

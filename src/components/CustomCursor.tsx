@@ -40,7 +40,7 @@ export const CustomCursor: React.FC = () => {
     const handleMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      if (!visible) setVisible(true);
+      setVisible((prev) => (prev ? prev : true));
       setMode(resolveMode(e.target));
     };
 
@@ -84,7 +84,7 @@ export const CustomCursor: React.FC = () => {
       document.removeEventListener('mouseleave', handleLeave);
       document.removeEventListener('mouseenter', handleEnter);
     };
-  }, [enabled, mouseX, mouseY, visible]);
+  }, [enabled, mouseX, mouseY]);
 
   if (!enabled || !visible) return null;
 
