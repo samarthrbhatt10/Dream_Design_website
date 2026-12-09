@@ -16,8 +16,8 @@ const HERO_POSTER_SRC = '/assets/posters/hero_dream_design.jpg';
 
 const HEADLINE_LINES = [
   'PACKAGING & BRAND',
-  'WORLDS THAT WIN THE',
-  'SHELF IN 2 SECONDS.',
+  'WORLDS THAT WIN',
+  'THE SHELF IN 2 SECONDS.',
 ];
 
 export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
@@ -84,32 +84,32 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
         />
       </div>
 
-      {/* Top-Right Floating Founder Widget — Aligned to Navbar Top Baseline (lg:top-5) for Z-Pattern Eye Flow */}
+      {/* Top-Right Floating Founder Widget — Compact "GET IN TOUCH" on Mobile (<768px), Full Founder Card on md+ */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-30 mx-auto mt-20 flex w-full max-w-[1440px] justify-end px-6 sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-20 sm:mt-0 lg:top-5 lg:px-10"
+        className="relative z-30 mx-auto mt-20 flex w-full max-w-[1440px] justify-end px-6 md:pointer-events-none md:absolute md:inset-x-0 md:top-20 md:mt-0 lg:top-5 lg:px-10"
       >
-        <div className="pointer-events-auto flex w-[166px] flex-col gap-2 md:w-[180px] lg:w-[196px] xl:w-[212px]">
+        <div className="pointer-events-auto flex w-auto flex-col gap-2 md:w-[180px] lg:w-[196px] xl:w-[212px]">
           {/* Quick-Action "GET IN TOUCH" Header Bar (Opens 15-Min Audit Modal) */}
           <button
             type="button"
             onClick={() => onOpenAudit('Free 15-Minute Packaging & Brand Audit')}
-            className="group flex h-11 cursor-pointer items-center justify-between border border-[#D8B994]/40 bg-[#F5F2EB] p-1.5 pr-3 text-[#1C110E] shadow-[0_12px_32px_rgba(10,4,3,0.45)] transition-all duration-300 hover:border-[#F6F3EC] hover:bg-[#D8B994] lg:h-13 lg:pr-3.5"
+            className="group flex h-10 cursor-pointer items-center justify-between gap-2.5 border border-[#D8B994]/40 bg-[#F5F2EB] p-1.5 pr-3.5 text-[#1C110E] shadow-[0_12px_32px_rgba(10,4,3,0.45)] transition-all duration-300 hover:border-[#F6F3EC] hover:bg-[#D8B994] md:h-11 md:gap-0 md:pr-3 lg:h-13 lg:pr-3.5"
           >
             <img
               src={STUDIO_ASSETS.logoStacked}
               alt="Dream Design Studio"
               referrerPolicy="no-referrer"
-              className="h-8 w-8 shrink-0 object-cover lg:h-10 lg:w-10"
+              className="h-7 w-7 shrink-0 object-cover md:h-8 md:w-8 lg:h-10 lg:w-10"
             />
-            <span className="font-spec text-[9px] font-medium tracking-[0.14em] text-[#1C110E] lg:text-[10px]">
+            <span className="font-spec whitespace-nowrap text-[9px] font-medium tracking-[0.14em] text-[#1C110E] lg:text-[10px]">
               GET IN TOUCH
             </span>
           </button>
 
-          {/* Candid Founder Portrait Card ("THIS IS US") — Smooth-Scrolls to Founder Proof (#founder) */}
+          {/* Candid Founder Portrait Card ("THIS IS US") — Hidden on mobile (<768px) to let Hero breathe */}
           <button
             type="button"
             onClick={() => {
@@ -119,7 +119,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
               }
             }}
             aria-label="Scroll to Founder Proof — About Samarth Bhatt"
-            className="group cursor-pointer overflow-hidden border border-[#D8B994]/32 bg-[#120907]/90 p-2.5 text-left shadow-[0_18px_48px_rgba(0,0,0,0.62)] backdrop-blur-md transition-colors hover:border-[#D8B994]/80"
+            className="group hidden cursor-pointer overflow-hidden border border-[#D8B994]/32 bg-[#120907]/90 p-2.5 text-left shadow-[0_18px_48px_rgba(0,0,0,0.62)] backdrop-blur-md transition-colors hover:border-[#D8B994]/80 md:block"
           >
             <div className="mb-2 flex items-center justify-between font-spec text-[8.5px] text-[#F6F3EC]/75 lg:text-[9px]">
               <span>THIS IS US</span>
@@ -159,10 +159,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
       </motion.div>
 
       {/* Bottom-Left & Bottom-Right Split Editorial Copy (Guaranteed Vertical Clearance Below Top-Right Card) */}
-      <div className="relative z-20 mx-auto mt-auto w-full max-w-[1440px] px-6 pt-8 pb-8 sm:pt-32 lg:px-10 lg:pt-[285px] lg:pb-10">
+      <div className="relative z-20 mx-auto mt-auto w-full max-w-[1440px] px-6 pt-10 pb-8 md:pt-32 lg:px-10 lg:pt-[285px] lg:pb-10">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Bottom-Left: Bracketed Eyebrow + Bold Tight-Leading Headline + CTA */}
-          <div className="sm:pr-[188px] md:pr-[204px] lg:col-span-8 lg:pr-0">
+          <div className="md:pr-[204px] lg:col-span-8 lg:pr-0">
             <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -172,7 +172,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
               [ WE ARE DREAM DESIGN ]
             </motion.p>
 
-            <h1 className="mt-4 font-sans text-[clamp(2.35rem,5.2vw,4.7rem)] leading-[0.94] font-bold tracking-[-0.035em] text-[#F6F3EC] uppercase drop-shadow-[0_2px_18px_rgba(18,9,7,0.65)]">
+            <h1 className="mt-4 font-sans text-[2rem] leading-[0.96] font-bold tracking-[-0.035em] text-[#F6F3EC] uppercase drop-shadow-[0_2px_18px_rgba(18,9,7,0.65)] sm:text-5xl md:text-[clamp(2.8rem,5.2vw,4.7rem)] md:leading-[0.94]">
               {HEADLINE_LINES.map((line, index) => (
                 <span key={line} className="block overflow-hidden pb-0.5">
                   <motion.span
@@ -185,7 +185,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
                     }}
                     className={`block ${index === 2 ? 'text-[#D8B994]' : ''}`}
                   >
-                    {line}
+                    {index === 2 ? (
+                      <>
+                        <span className="whitespace-nowrap">THE SHELF</span>{' '}
+                        <span className="whitespace-nowrap">IN 2 SECONDS.</span>
+                      </>
+                    ) : (
+                      line
+                    )}
                   </motion.span>
                 </span>
               ))}

@@ -18,18 +18,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [navVisible, setNavVisible] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
-    const isMobile = window.matchMedia('(max-width: 767px)').matches;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return isMobile || reduced;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
   useEffect(() => {
     const evaluateVisibility = () => {
       const heroEl = document.getElementById('hero-stage');
-      const isMobile = window.matchMedia('(max-width: 767px)').matches;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      if (isMobile || reduced || !heroEl) {
+      if (reduced || !heroEl) {
         setNavVisible(true);
         return;
       }
