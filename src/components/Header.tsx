@@ -49,12 +49,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit }) => {
   }, []);
 
   useEffect(() => {
+    if (!menuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -70,7 +71,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit }) => {
       {/* Centered Floating Frosted-Glass Pill Navbar (hidden during Opening Ritual, fades in on Hero) */}
       <header
         aria-hidden={!navVisible && !menuOpen}
-        className={`pointer-events-none fixed top-4 right-0 left-0 z-50 flex justify-center px-4 transition-all duration-500 ease-out sm:top-5 ${
+        className={`pointer-events-none fixed top-4 right-0 left-0 flex justify-center px-4 transition-all duration-500 ease-out sm:top-5 ${
+          menuOpen ? 'z-[105]' : 'z-40'
+        } ${
           navVisible || menuOpen
             ? 'translate-y-0 opacity-100'
             : '-translate-y-2 opacity-0'
@@ -114,14 +117,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit }) => {
       {/* Clean Floating Editorial Navigation Drawer (4 Lean Items) */}
       <AnimatePresence>
         {menuOpen && (
-          <div className="fixed inset-0 z-40 flex items-start justify-center px-4 pt-20 sm:pt-22">
+          <div className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-20 sm:pt-22">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 bg-[#120907]/75 backdrop-blur-sm"
+              className="fixed inset-0 bg-black/80 backdrop-blur-md"
             />
 
             <motion.nav
@@ -130,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit }) => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-[460px] border border-[#D8B994]/30 bg-[#160B09]/96 p-6 text-[#F6F3EC] shadow-2xl backdrop-blur-xl sm:p-7"
+              className="relative z-10 w-full max-w-[460px] border border-[#D8B994]/35 bg-[#120907] p-6 text-[#F6F3EC] shadow-[0_28px_80px_rgba(0,0,0,0.85)] sm:p-7"
             >
               <div className="divide-y divide-[#D8B994]/15 border-b border-[#D8B994]/15">
                 {NAV_LINKS.map((item) => (

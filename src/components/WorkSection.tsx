@@ -126,17 +126,17 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectCaseStudy }) =
 
                   {/* Editorial Meta Block with Bold 1-Line Business Outcome */}
                   <div className={isLead ? 'lg:col-span-5' : 'mt-6'}>
-                    <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
                       <span className="font-spec text-[11px] text-[#D8B994]">
                         {study.index} / {study.clientOrigin}
                       </span>
-                      <div className="flex items-center gap-3">
+                      <div className="flex shrink-0 items-center gap-3">
                         {study.labBadge && (
-                          <span className="font-spec border border-[#D8B994]/40 bg-[#120907] px-2.5 py-1 text-[9px] text-[#D8B994]">
+                          <span className="font-spec whitespace-nowrap shrink-0 border border-[#D8B994]/40 bg-[#120907] px-2.5 py-1.5 text-[9px] leading-none text-[#D8B994]">
                             {study.labBadge}
                           </span>
                         )}
-                        <span className="font-spec text-[11px] text-[#F6F3EC]/50">
+                        <span className="font-spec whitespace-nowrap text-[11px] text-[#F6F3EC]/50">
                           {study.year}
                         </span>
                       </div>

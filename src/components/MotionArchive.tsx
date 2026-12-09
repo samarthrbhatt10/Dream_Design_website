@@ -220,7 +220,7 @@ export const MotionArchive: React.FC = () => {
       <AnimatePresence>
         {activeReel && (
           <div
-            className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={`Playing ${activeReel.title}`}
@@ -230,7 +230,7 @@ export const MotionArchive: React.FC = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveReel(null)}
-              className="fixed inset-0 bg-[#120907]/92 backdrop-blur-md"
+              className="fixed inset-0 bg-black/80 backdrop-blur-md"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}

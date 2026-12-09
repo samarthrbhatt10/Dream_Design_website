@@ -131,16 +131,16 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ onOpenAudit }) => {
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-start justify-between gap-3">
                       <span
-                        className={`font-spec text-[10px] ${
+                        className={`font-spec whitespace-nowrap shrink-0 text-[10px] ${
                           isFeatured ? 'text-[#D8B994]' : 'text-[#7D5E3B]'
                         }`}
                       >
                         {path.index}
                       </span>
                       <span
-                        className={`font-spec text-[10px] ${
+                        className={`font-spec text-right text-[10px] ${
                           isFeatured ? 'text-[#F6F3EC]/55' : 'text-[#1C110E]/55'
                         }`}
                       >

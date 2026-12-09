@@ -209,7 +209,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="audit-modal-title"
@@ -219,7 +219,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#120907]/82 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-md"
           />
 
           <motion.div
@@ -227,10 +227,10 @@ export const AuditModal: React.FC<AuditModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 max-h-[90vh] w-full max-w-[640px] overflow-y-auto border border-[#D8B994]/30 bg-[#1B0E0C] text-[#F6F3EC] shadow-2xl"
+            className="relative z-10 max-h-[90vh] w-full max-w-[640px] overflow-y-auto border border-[#D8B994]/35 bg-[#120907] text-[#F6F3EC] shadow-[0_28px_90px_rgba(0,0,0,0.85)]"
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-[#D8B994]/18 bg-[#120907] px-6 py-5 sm:px-8">
+            <div className="flex items-start justify-between gap-4 border-b border-[#D8B994]/20 bg-[#1B0E0C] px-6 py-5 sm:px-8">
               <div className="flex items-center gap-3">
                 <BrandMark className="h-7 w-7 text-[#D8B994]" />
                 <div>

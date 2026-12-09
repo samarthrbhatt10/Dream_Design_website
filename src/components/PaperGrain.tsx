@@ -4,7 +4,7 @@ export const PaperGrain: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[80] opacity-[0.032] mix-blend-overlay"
+      className="pointer-events-none fixed inset-0 z-30 opacity-[0.032] mix-blend-overlay"
     >
       <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
         <filter id="dd-paper-grain">

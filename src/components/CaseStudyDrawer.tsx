@@ -182,7 +182,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
     <AnimatePresence>
       {study && (
         <div
-          className="fixed inset-0 z-[70] flex justify-end"
+          className="fixed inset-0 z-[110] flex justify-end"
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-study-drawer-title"
@@ -194,7 +194,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#120907]/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-md"
           />
 
           {/* Slide-Over Panel: width min(92vw, 880px) */}
@@ -204,7 +204,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
             exit={{ x: '100%' }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             style={{ width: 'min(92vw, 880px)' }}
-            className="relative z-10 flex h-full flex-col border-l border-[#D8B994]/25 bg-[#1B0E0C] text-[#F6F3EC] shadow-2xl"
+            className="relative z-10 flex h-full flex-col border-l border-[#D8B994]/30 bg-[#120907] text-[#F6F3EC] shadow-[0_0_80px_rgba(0,0,0,0.85)]"
           >
             {/* Top Sticky Header */}
             <div className="flex items-center justify-between gap-4 border-b border-[#D8B994]/20 bg-[#120907]/95 px-6 py-5 sm:px-8">
@@ -510,7 +510,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.22 }}
-                className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#120907]/95 p-4 backdrop-blur-md sm:p-8"
+                className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-black/90 p-4 backdrop-blur-md sm:p-8"
                 role="dialog"
                 aria-modal="true"
                 aria-label={`Expanded gallery view: ${activeLightboxItem.caption}`}

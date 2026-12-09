@@ -105,7 +105,7 @@ export const CustomCursor: React.FC = () => {
         opacity: visible ? 1 : 0,
       }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className={`pointer-events-none fixed top-0 left-0 z-[90] flex items-center justify-center rounded-full ${
+      className={`pointer-events-none fixed top-0 left-0 z-[130] flex items-center justify-center rounded-full ${
         isPill
           ? 'bg-[#D8B994] text-[#120907] shadow-[0_8px_24px_rgba(18,9,7,0.35)]'
           : mode === 'interactive'

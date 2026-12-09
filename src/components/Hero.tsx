@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { CONTACT_INFO, STUDIO_ASSETS } from '../data/studioData';
+import { useLiveISTClock } from '../hooks/useLiveISTClock';
 import { BrandMark } from './BrandMark';
 import { MagneticButton } from './MagneticButton';
 
@@ -19,27 +20,10 @@ const HEADLINE_LINES = [
   'SHELF IN 2 SECONDS.',
 ];
 
-function formatISTTime(date: Date): string {
-  return new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  }).format(date);
-}
-
 export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
   const prefersReducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [istTime, setIstTime] = useState<string>(() => formatISTTime(new Date()));
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setIstTime(formatISTTime(new Date()));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, []);
+  const istTime = useLiveISTClock();
 
   useEffect(() => {
     const video = videoRef.current;
@@ -166,7 +150,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
                   SAMARTH BHATT · FOUNDER
                 </p>
                 <p className="font-spec text-[6.8px] text-[#D8B994] lg:text-[7.2px]">
-                  AHMEDABAD · 6–10 PM IST
+                  AHMEDABAD · {istTime}
                 </p>
               </div>
             </div>
@@ -253,7 +237,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
           <span>AHMEDABAD • WORKING WORLDWIDE</span>
 
           <span className="text-[#D8B994]" aria-label="Current studio time in IST">
-            [ • {istTime} IST ]
+            [ • {istTime} ]
           </span>
 
           <div className="flex items-center gap-6">
